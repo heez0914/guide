@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>투자 가이드 · 한국투자증권 삼성동PB센터</title>
+<meta name="description" content="한국투자증권 삼성동PB센터가 안내하는 투자 가이드 모음입니다.">
+<meta name="theme-color" content="#0E2A5C">
+<meta property="og:title" content="투자 가이드 · 삼성동PB센터">
+<meta property="og:description" content="거래 방법과 상품 이해를 돕는 안내 자료 모음">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2A5C; --navy-l:#1B4186; --blue:#2F6BD4;
+    --ink:#15181D; --g70:#4A5160; --g55:#6E7686; --g20:#D7DCE4; --g10:#EDF1F6;
+    --paper:#fff; --bg:#F2F5F9;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{ font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+        background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:760px; margin:0 auto; }
+
+  header{ background:var(--navy); color:#fff; padding:34px 20px 30px;
+          padding-top:calc(34px + env(safe-area-inset-top)); }
+  header .kicker{ font-size:13px; color:#9FB4D6; letter-spacing:.06em; margin-bottom:10px; }
+  header h1{ font-size:28px; font-weight:900; letter-spacing:-.03em; line-height:1.28; }
+  header p{ font-size:15px; color:#C7D5EC; margin-top:11px; line-height:1.7; }
+
+  main{ padding:24px 14px 36px; }
+  .sect{ margin-bottom:28px; }
+  .sect > h2{ font-size:15px; font-weight:800; color:var(--navy); letter-spacing:-.02em;
+              margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .sect > h2::before{ content:""; width:4px; height:15px; background:var(--blue); border-radius:2px; }
+
+  .card{ display:block; background:var(--paper); border:1px solid var(--g20); border-radius:12px;
+         padding:18px 18px 17px; text-decoration:none; color:inherit; margin-bottom:11px;
+         transition:border-color .15s, transform .15s; }
+  .card:hover,.card:focus-visible{ border-color:var(--blue); transform:translateY(-1px); outline:none; }
+  .card .tag{ display:inline-block; font-size:11.5px; font-weight:700; color:var(--blue);
+              background:#E8F0FD; padding:3px 9px; border-radius:999px; margin-bottom:9px; }
+  .card h3{ font-size:18px; font-weight:800; letter-spacing:-.025em; color:var(--navy); }
+  .card p{ font-size:14px; color:var(--g70); margin-top:6px; line-height:1.65; }
+  .card .meta{ font-size:12.5px; color:var(--g55); margin-top:11px;
+               display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .card .go{ color:var(--blue); font-weight:700; white-space:nowrap; }
+
+  .soon{ background:#F7F9FC; border:1px dashed var(--g20); border-radius:12px;
+         padding:16px 18px; font-size:13.5px; color:var(--g55); line-height:1.7; }
+
+  .box{ background:var(--paper); border:1px solid var(--g20); border-radius:12px; padding:18px 18px 20px; }
+  .box h2{ font-size:17px; font-weight:800; color:var(--navy); margin-bottom:10px; letter-spacing:-.02em; }
+  .box p{ font-size:14.5px; color:var(--g70); line-height:1.75; }
+  .box ul{ list-style:none; margin-top:10px; }
+  .box li{ font-size:14px; color:var(--g70); line-height:1.7; padding-left:14px; position:relative; margin-bottom:5px; }
+  .box li::before{ content:""; position:absolute; left:0; top:.65em; width:5px; height:5px;
+                   background:var(--blue); border-radius:50%; }
+  .tel{ display:inline-block; margin-top:13px; background:var(--navy); color:#fff;
+        font-weight:800; font-size:17px; padding:12px 22px; border-radius:9px; text-decoration:none;
+        letter-spacing:.01em; }
+  .tel:hover{ background:var(--navy-l); }
+  .tel:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
+  .telnote{ font-size:12.5px; color:var(--g55); margin-top:9px; }
+
+  footer{ padding:0 14px 44px; padding-bottom:calc(44px + env(safe-area-inset-bottom)); }
+  .disc{ font-size:11.5px; color:var(--g55); line-height:1.75; border-top:1px solid var(--g20); padding-top:14px; }
+  .sig{ margin-top:12px; font-size:13px; color:var(--g70); }
+  .sig b{ color:var(--navy); }
+
+  @media (max-width:640px){
+    header{ padding:26px 16px 24px; } header h1{ font-size:23px; }
+    main{ padding:18px 12px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">한국투자증권 삼성동PB센터</div>
+    <h1>투자 가이드</h1>
+    <p>거래 방법과 상품 이해를 돕는 안내 자료를 모아두는 곳입니다.<br>휴대폰에서 바로 보실 수 있습니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="sect">
+    <h2>거래 방법 안내</h2>
+
+    <a class="card" href="overseas-bond/">
+      <span class="tag">해외채권</span>
+      <h3>해외채권 매수 가이드</h3>
+      <p>한국투자 앱에서 원하는 해외채권을 찾아 중개 매수로 신청하는 방법을 9단계로 안내합니다. 해외증권거래 신청과 모바일OTP 발급 등 사전 준비사항도 함께 담았습니다.</p>
+      <span class="meta"><span>4장 · 2026.12 기준</span><span class="go">보기 →</span></span>
+    </a>
+
+    <div class="soon">다른 거래 방법 안내는 준비되는 대로 이곳에 추가됩니다.</div>
+  </div>
+
+  <div class="sect">
+    <div class="box">
+      <h2>문의</h2>
+      <p>안내를 따라 진행하시다 막히는 부분이 있거나, 화면에 보이는 숫자가 자료와 달라 보이면 언제든 연락 주십시오.</p>
+      <ul>
+        <li>거래 신청·계좌 관련 문의</li>
+        <li>상품 선택과 투자 금액 상담</li>
+        <li>보유 자산 점검 및 자료 요청</li>
+      </ul>
+      <a class="tel" href="tel:0220066309">02-2006-6309</a>
+      <p class="telnote">평일 09:00 ~ 17:00 · 한국투자증권 삼성동PB센터</p>
+    </div>
+  </div>
+
+  <div class="sect">
+    <div class="box">
+      <h2>이용 안내</h2>
+      <ul>
+        <li>자료의 화면은 이해를 돕기 위한 예시이며, 수익률·가격·계좌번호 등은 가려져 있습니다.</li>
+        <li>실제 수치와 체결 조건은 주문 시점의 앱 화면을 기준으로 적용됩니다.</li>
+        <li>앱 화면 구성은 업데이트에 따라 달라질 수 있습니다. 자료와 다르면 연락 주십시오.</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <p class="disc">
+    본 사이트의 자료는 거래 방법 안내와 정보 제공을 목적으로 작성되었으며, 특정 금융상품의 매수를 권유하는 투자권유 문서가 아닙니다.
+    금융투자상품은 원금 손실이 발생할 수 있으며, 예금자보호법에 따라 보호되지 않습니다.
+    투자 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.
+  </p>
+  <p class="sig">한국투자증권 <b>삼성동PB센터</b></p>
+</footer>
+
+</body>
+</html>
