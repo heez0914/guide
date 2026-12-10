@@ -1,5 +1,5 @@
 /* QR 관리 앱 — 오프라인 캐시 */
-var CACHE = "pbqr-v3";
+var CACHE = "pbqr-v4";
 var SHELL = [
   "./", "./index.html", "./qrcode.js", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable.png", "./apple-touch-icon.png"

@@ -78,6 +78,7 @@
   .install .it{flex:1;min-width:0}
   .install .it b{display:block;font-size:15.5px;font-weight:800;color:var(--navy)}
   .install .it span{display:block;font-size:13px;color:var(--sub);margin-top:3px;line-height:1.55}
+  .install.hide2 .btn{display:none}
   .install .x{background:none;color:#a8b1c2;font-size:22px;padding:4px 8px;line-height:1}
   .foot{font-size:11.5px;color:#8a93a3;margin-top:26px;line-height:1.7;
         border-top:1px solid var(--line);padding-top:14px}
@@ -327,32 +328,52 @@ render();
     });
   }
 
-  var banner  = document.getElementById("inst");
-  var btn     = document.getElementById("instB");
-  var closeB  = document.getElementById("instX");
-  var title   = document.getElementById("instT");
-  var desc    = document.getElementById("instD");
-  var prompt  = null;
+  var banner = document.getElementById("inst");
+  var btn    = document.getElementById("instB");
+  var closeB = document.getElementById("instX");
+  var title  = document.getElementById("instT");
+  var desc   = document.getElementById("instD");
+  var prompt = null;
   var DISMISS = "pb_qr_inst_off";
 
   var standalone = window.matchMedia("(display-mode: standalone)").matches ||
                    window.navigator.standalone === true;
   var dismissed = false;
   try { dismissed = localStorage.getItem(DISMISS) === "1"; } catch(e){}
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-  function show(){ if (!standalone && !dismissed) banner.classList.remove("hide"); }
+  var ua = navigator.userAgent;
+  var isIOS     = /iphone|ipad|ipod/i.test(ua) ||
+                  (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /android/i.test(ua);
+
+  /* 브라우저가 설치 신호를 주든 안 주든 안내는 항상 보여 준다 */
+  function setText(){
+    if (isIOS){
+      title.textContent = "홈 화면에 추가하기";
+      desc.innerHTML = "Safari 아래쪽 <b>공유</b> 버튼(↑) → <b>홈 화면에 추가</b>를 누르시면 앱처럼 열립니다.";
+    } else if (isAndroid){
+      title.textContent = "홈 화면에 추가하기";
+      desc.innerHTML = "크롬 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르시면 됩니다.";
+    } else {
+      title.textContent = "앱으로 설치하기";
+      desc.innerHTML = "주소창 오른쪽 끝 <b>설치 아이콘</b>, 또는 <b>⋮</b> → <b>캐스트·저장·공유</b> → <b>페이지를 앱으로 설치</b>를 누르시면 됩니다.";
+    }
+  }
+
+  if (!standalone && !dismissed){
+    setText();
+    banner.classList.add("hide2");   // 버튼은 신호가 올 때만
+    banner.classList.remove("hide");
+  }
 
   window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault(); prompt = e; show();
+    e.preventDefault();
+    prompt = e;
+    title.textContent = "앱으로 설치하기";
+    desc.textContent  = "홈 화면에 추가하면 아이콘으로 바로 열리고, 인터넷이 없어도 쓸 수 있습니다.";
+    banner.classList.remove("hide2");
+    if (!standalone && !dismissed) banner.classList.remove("hide");
   });
-
-  if (isIOS && !standalone && !dismissed){
-    title.textContent = "홈 화면에 추가하기";
-    desc.innerHTML = "아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르시면 앱처럼 쓸 수 있습니다.";
-    btn.classList.add("hide");
-    show();
-  }
 
   btn.onclick = function(){
     if (!prompt) return;
@@ -364,6 +385,10 @@ render();
     try { localStorage.setItem(DISMISS, "1"); } catch(e){}
   };
   window.addEventListener("appinstalled", function(){ banner.classList.add("hide"); });
+
+  if (standalone){
+    document.body.classList.add("app");
+  }
 })();
 </script>
 </body>
